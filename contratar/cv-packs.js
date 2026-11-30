@@ -63,7 +63,7 @@
     return '<section id="contratar" class="cvp-packs"><div class="wrap">'+
       '<div class="cvp-title"><p class="eyebrow">Oferta</p><h2>Armá tu pedido y empezá hoy</h2>'+
       '<p class="sub">Currículums profesionales redactados y diseñados según tu experiencia y el trabajo que buscás.</p></div>'+
-      '<p class="cvp-gift"><span class="em" aria-hidden="true">🎁</span><span>Tu pedido incluye de regalo una <b>Guía para entrevistas laborales</b>.</span></p>'+
+      '<p class="cvp-gift"><span class="em" aria-hidden="true">🎁</span><span>Tu pedido incluye de regalo una <b>Guía para entrevistas laborales</b> y otros recursos más para organizar tu búsqueda laboral.</span></p>'+
       '<div class="cvp-one">'+
         '<div class="cvp-base">'+
           '<h3>Tu CV profesional</h3>'+
@@ -71,7 +71,7 @@
           '<p class="cvp-once">Pago único</p>'+
           '<p class="cvp-cvs"><span class="docs">'+DOC+'</span>Incluye</p>'+
           '<ul class="cvp-list">'+BASE.items.map(function(i){return '<li>'+CHECK+'<span>'+esc(i)+'</span></li>'}).join('')+
-          '<li class="gift"><span class="em" aria-hidden="true">🎁</span><span>De regalo: Guía para entrevistas laborales</span></li></ul>'+
+          '<li class="gift"><span class="em" aria-hidden="true">🎁</span><span>De regalo: Guía para entrevistas laborales y otros recursos más para organizar tu búsqueda laboral</span></li></ul>'+
         '</div>'+
         '<div class="cvp-side">'+
           '<p class="cvp-addt">¿Querés sumar algo más?</p>'+
