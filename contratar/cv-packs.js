@@ -1,19 +1,23 @@
-/* MG · Packs de CV. Para cambiar precios o textos, editar solo PACKS / DATOS. */
+/* MG · CV profesional + extras. Para cambiar precios o textos, editar solo BASE / EXTRAS / COMBO / DATOS. */
 (function(){
   var WA='5493512061051';
   var DATOS={alias:'mg.serv.ejecutivos',titular:'Micaela Belen Greggio'};
-  var PACKS=[
-    {id:'postulacion',num:'Pack 1',name:'Pack Postulación',price:'9.999',cvs:'1 CV incluido',n:1,
-     items:[['CV profesional con diseño'],['Carta de presentación'],['Redacción del mail para postularte']]},
-    {id:'doble',num:'Pack 2',name:'Pack Doble CV',price:'14.999',cvs:'2 CVs incluidos',n:2,rec:true,
-     items:[['2 CVs: tradicional con diseño + versión ATS',1],['Carta de presentación'],['Redacción del mail para postularte']],
-     fine:'El CV ATS está preparado para los sistemas que usan las empresas para filtrar postulaciones.'},
-    {id:'linkedin',num:'Pack 3',name:'Pack LinkedIn',price:'18.999',cvs:'1 CV + LinkedIn',n:1,
-     items:[['CV profesional con diseño'],['Optimización de tu perfil de LinkedIn',1]],
-     fine:'Requiere tener el perfil de LinkedIn ya creado.'}
+  var BASE={name:'CV profesional',price:9999,
+    items:['CV profesional con diseño','Carta de presentación','Redacción del mail para postularte']};
+  var EXTRAS=[
+    {id:'ats',label:'Sumá tu CV versión ATS',short:'versión ATS',price:5000,
+     note:'Preparado para los sistemas que usan las empresas para filtrar postulaciones.'},
+    {id:'linkedin',label:'Sumá la optimización de tu LinkedIn',short:'LinkedIn',price:9000,
+     note:'Requiere tener el perfil de LinkedIn ya creado.',
+     cond:['Optimizamos tu perfil de LinkedIn ya creado (no creamos cuentas nuevas).',
+           'La optimización de LinkedIn se hace después de entregarte los archivos finales.',
+           'Podés elegir cómo hacerlo: te enviamos redactado todo lo que tenés que completar en tu perfil, o ingresamos a tu perfil y lo optimizamos nosotros.',
+           'Si elegís que ingresemos, tenés 7 días desde la entrega para enviarnos los datos de acceso.']}
   ];
+  /* Precio especial si marca todos los extras (null = suma normal) */
+  var COMBO=null;
   var PASOS=[
-    ['Elegís y abonás','Elegís tu pack y abonás el total por transferencia.','M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z'],
+    ['Armás tu pedido','Armás tu pedido y abonás el total por transferencia.','M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z'],
     ['Enviás el comprobante','Nos enviás el comprobante por WhatsApp.','M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5zM9 11.5l2 2 4-4'],
     ['Te atendemos','Te atiende una persona de nuestro equipo.','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
     ['Elegís el diseño','Te enviamos el catálogo de plantillas de diseño para que elijas la que prefieras para tu CV.','M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'],
@@ -33,7 +37,7 @@
       '<p class="eyebrow">Redacción ejecutiva de currículums</p>'+
       '<h1>Especialistas en <em>CV profesionales</em>.</h1>'+
       '<p class="lead">Tu CV es lo primero que ve una empresa. Lo redactamos y diseñamos a medida para que tu experiencia destaque, pase los filtros automáticos y te consiga la entrevista.</p>'+
-      '<div class="ctas"><a class="btn" href="#contratar">Ver los packs ↓</a><a class="btn ghost" href="#proceso">Así es el proceso</a></div>'+
+      '<div class="ctas"><a class="btn" href="#contratar">Armá tu pedido ↓</a><a class="btn ghost" href="#proceso">Así es el proceso</a></div>'+
       '<div class="cvp-facts"><span><b>24 hs</b>hábiles de entrega</span><span><b>100%</b>online</span><span><b>Revisión</b>sin costo</span></div>'+
       '</div>'+
       '<div class="sheet-wrap" aria-label="Ejemplo ilustrativo de un CV"><div class="sheet">'+
@@ -47,30 +51,52 @@
       '<p class="sample">Ejemplo ilustrativo con datos ficticios</p></div>'+
       '</div></div>';
   }
+  function money(n){return '$'+n.toLocaleString('es-AR').replace(/,/g,'.')}
   function packsHTML(){
     var DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h4"/></svg>';
-    var cards=PACKS.map(function(p){
-      var docs='';for(var k=0;k<p.n;k++)docs+=DOC;
-      return '<article class="cvp-card'+(p.rec?' rec':'')+'">'+
-        (p.rec?'<span class="cvp-badge">Recomendado</span>':'')+
-        '<span class="cvp-num">'+esc(p.num)+'</span>'+
-        '<h3>'+esc(p.name)+'</h3>'+
-        '<div class="cvp-price" aria-label="Precio: $'+p.price+'"><span class="cur">$</span><span class="num">'+p.price+'</span></div>'+
-        '<p class="cvp-once">Pago único</p>'+
-        '<p class="cvp-cvs"><span class="docs">'+docs+'</span>'+esc(p.cvs)+'</p>'+
-        '<ul class="cvp-list">'+p.items.map(function(i){return '<li'+(i[1]?' class="hl"':'')+'>'+CHECK+'<span>'+esc(i[0])+'</span></li>'}).join('')+
-        '<li class="gift"><span class="em" aria-hidden="true">🎁</span><span>De regalo: Guía para entrevistas laborales</span></li></ul>'+
-        (p.fine?'<p class="cvp-fine">'+esc(p.fine)+'</p>':'')+
-        '<div class="cvp-choose"><button class="btn" type="button" data-pack="'+p.id+'">Elegir este pack</button></div>'+
-        '</article>';
+    var extras=EXTRAS.map(function(x){
+      return '<label class="cvp-add"><input type="checkbox" data-extra="'+x.id+'">'+
+        '<span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'+
+        '<span class="txt"><b>'+esc(x.label)+'</b><small>'+esc(x.note)+'</small></span>'+
+        '<span class="amt">+'+money(x.price)+'</span></label>';
     }).join('');
     return '<section id="contratar" class="cvp-packs"><div class="wrap">'+
-      '<div class="cvp-title"><p class="eyebrow">Ofertas</p><h2>Elegí tu pack y empezá hoy</h2>'+
+      '<div class="cvp-title"><p class="eyebrow">Oferta</p><h2>Armá tu pedido y empezá hoy</h2>'+
       '<p class="sub">Currículums profesionales redactados y diseñados según tu experiencia y el trabajo que buscás.</p></div>'+
-      '<p class="cvp-gift"><span class="em" aria-hidden="true">🎁</span><span>Todos los packs incluyen de regalo una <b>Guía para entrevistas laborales</b>.</span></p>'+
-      '<div class="cvp-grid">'+cards+'</div>'+
+      '<p class="cvp-gift"><span class="em" aria-hidden="true">🎁</span><span>Tu pedido incluye de regalo una <b>Guía para entrevistas laborales</b>.</span></p>'+
+      '<div class="cvp-one">'+
+        '<div class="cvp-base">'+
+          '<h3>Tu CV profesional</h3>'+
+          '<div class="cvp-price"><span class="cur">$</span><span class="num">9.999</span></div>'+
+          '<p class="cvp-once">Pago único</p>'+
+          '<p class="cvp-cvs"><span class="docs">'+DOC+'</span>Incluye</p>'+
+          '<ul class="cvp-list">'+BASE.items.map(function(i){return '<li>'+CHECK+'<span>'+esc(i)+'</span></li>'}).join('')+
+          '<li class="gift"><span class="em" aria-hidden="true">🎁</span><span>De regalo: Guía para entrevistas laborales</span></li></ul>'+
+        '</div>'+
+        '<div class="cvp-side">'+
+          '<p class="cvp-addt">¿Querés sumar algo más?</p>'+
+          '<div class="cvp-adds">'+extras+'</div>'+
+          '<div class="cvp-sum"><div><small>Total</small><b id="cvpTotal">'+money(BASE.price)+'</b><span id="cvpDetail">CV profesional</span></div>'+
+          '<span class="cvp-once">Pago único</span></div>'+
+          '<button class="btn cvp-go" type="button" data-pack="go">Contratar ahora</button>'+
+        '</div>'+
+      '</div>'+
       '<p class="cvp-ready"><span aria-hidden="true">✅</span><span>Listo en 24 hs hábiles desde que recibimos tus datos</span></p>'+
       '</div></section>';
+  }
+  function sel(){
+    var on=[].filter.call(document.querySelectorAll('[data-extra]'),function(c){return c.checked}).map(function(c){return c.getAttribute('data-extra')});
+    var uniq=[];EXTRAS.forEach(function(x){if(on.indexOf(x.id)>-1)uniq.push(x)});
+    var total=BASE.price+uniq.reduce(function(a,x){return a+x.price},0);
+    if(COMBO&&uniq.length===EXTRAS.length)total=COMBO;
+    var name=BASE.name+uniq.map(function(x){return ' + '+x.short}).join('');
+    return {extras:uniq,total:total,name:name};
+  }
+  function refresh(src){
+    if(src){var id=src.getAttribute('data-extra');[].forEach.call(document.querySelectorAll('[data-extra="'+id+'"]'),function(c){c.checked=src.checked})}
+    var r=sel();
+    [].forEach.call(document.querySelectorAll('#cvpTotal'),function(n){n.textContent=money(r.total)});
+    [].forEach.call(document.querySelectorAll('#cvpDetail'),function(n){n.textContent=r.name});
   }
   function procHTML(){
     return '<section id="proceso" class="cvp-proc"><div class="wrap">'+
@@ -80,15 +106,16 @@
         return '<li><span class="cvp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+s[2]+'"/></svg><i>'+(i+1)+'</i></span>'+
           '<h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></li>';
       }).join('')+'</ol>'+
-      '<div class="cvp-cta"><a class="btn" href="#contratar">Elegir mi pack</a></div>'+
+      '<div class="cvp-cta"><a class="btn" href="#contratar">Armar mi pedido</a></div>'+
       '</div></section>';
   }
+  var BASECOND='<li>El trabajo se entrega en PDF.</li><li>No recibimos audios.</li><li>Tenés 7 días para enviar tus datos.</li><li>Una vez entregado el trabajo, tenés 72 hs para revisarlo y pedir modificaciones sin costo antes de exportar a PDF.</li>';
   function modalHTML(){
     return '<div class="cvp-ov" id="cvpOv" aria-hidden="true"><div class="cvp-modal" role="dialog" aria-modal="true" aria-labelledby="cvpTitle">'+
-      '<div class="cvp-mtop"><span>Reserva de tu pack</span><button class="cvp-x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
+      '<div class="cvp-mtop"><span>Reserva de tu pedido</span><button class="cvp-x" type="button" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>'+
       '<div class="cvp-mbody">'+
         '<h2 id="cvpTitle">Elegiste: <span data-f="name"></span> – <b>$<span data-f="price"></span></b></h2>'+
-        '<span class="cvp-total">Pago único: se abona el total del pack.</span>'+
+        '<span class="cvp-total">Pago único: se abona el total del pedido.</span>'+
         '<div class="cvp-step"><h3><i>1</i>Transferí el monto</h3>'+
           '<div class="cvp-bank">'+
             '<div class="cvp-alias"><div><small>Alias</small><code id="cvpAlias">'+DATOS.alias+'</code></div>'+
@@ -100,10 +127,8 @@
           '<a class="cvp-wa" id="cvpWa" href="#" target="_blank" rel="noopener">'+WAICON+'<span>Ya transferí, enviar comprobante</span></a></div>'+
         '<div class="cvp-step"><h3><i>3</i>Listo, seguimos por WhatsApp</h3>'+
           '<p>A partir de ahí, todo el proceso se gestiona por WhatsApp. Apenas recibimos el comprobante, agendamos tu pedido y te pedimos tus datos.</p></div>'+
-        '<div class="cvp-note"><h4>📌 Para tener en cuenta</h4><ul>'+
-          '<li>El trabajo se entrega en PDF.</li><li>No recibimos audios.</li><li>Tenés 7 días para enviar tus datos.</li>'+
-          '<li>Una vez entregado el trabajo, tenés 72 hs para revisarlo y pedir modificaciones sin costo antes de exportar a PDF.</li></ul></div>'+
-        '<p class="cvp-help">¿Tenés dudas? <a href="'+wa('Hola, tengo una consulta sobre los packs de CV.')+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>'+
+        '<div class="cvp-note"><h4>📌 Para tener en cuenta</h4><ul id="cvpCond">'+BASECOND+'</ul></div>'+
+        '<p class="cvp-help">¿Tenés dudas? <a href="'+wa('Hola, tengo una consulta sobre los CV.')+'" target="_blank" rel="noopener">Escribinos por WhatsApp</a>.</p>'+
       '</div></div></div>';
   }
 
@@ -127,6 +152,7 @@
       var b=e.target.closest&&e.target.closest('[data-pack]');
       if(b){e.preventDefault();open(b.getAttribute('data-pack'),true)}
     });
+    document.addEventListener('change',function(e){if(e.target.matches&&e.target.matches('[data-extra]'))refresh(e.target)});
     ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('[data-close]'))close()});
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))close()});
     window.addEventListener('popstate',function(){if(ov.classList.contains('open')){pushed=false;close(true)}});
@@ -143,10 +169,13 @@
     });
   }
   function open(id,push){
-    var p=PACKS.filter(function(x){return x.id===id})[0];if(!p)return;
-    [].forEach.call(ov.querySelectorAll('[data-f="name"]'),function(n){n.textContent=p.name});
-    [].forEach.call(ov.querySelectorAll('[data-f="price"]'),function(n){n.textContent=p.price});
-    document.getElementById('cvpWa').href=wa('Hola, ya aboné el '+p.name+'. Te envío el comprobante.');
+    var r=sel(),price=money(r.total).slice(1);
+    [].forEach.call(ov.querySelectorAll('[data-f="name"]'),function(n){n.textContent=r.name});
+    [].forEach.call(ov.querySelectorAll('[data-f="price"]'),function(n){n.textContent=price});
+    var ul=document.getElementById('cvpCond'),extra='';
+    r.extras.forEach(function(x){(x.cond||[]).forEach(function(c){extra+='<li>'+esc(c)+'</li>'})});
+    ul.innerHTML=BASECOND+extra;
+    document.getElementById('cvpWa').href=wa('Hola, ya aboné el '+r.name+' ($'+price+'). Te envío el comprobante.');
     lastFocus=document.activeElement;
     ov.classList.add('open');ov.setAttribute('aria-hidden','false');
     document.documentElement.classList.add('cvp-lock');
@@ -162,8 +191,8 @@
   }
 
   [].forEach.call(document.querySelectorAll('[data-cv-packs]'),init);
-  /* Enlace directo a un pack: ?pack=postulacion | doble | linkedin */
-  var q=(location.search.match(/[?&]pack=([a-z]+)/)||[])[1];
-  if(q&&ov)setTimeout(function(){open(q,false)},150);
+  /* Enlace directo con extras marcados: ?suma=ats | linkedin | ats,linkedin */
+  var q=(location.search.match(/[?&](?:suma|pack)=([a-z,]+)/)||[])[1];
+  if(q){q=q.replace('doble','ats').split(',');[].forEach.call(document.querySelectorAll('[data-extra]'),function(c){if(q.indexOf(c.getAttribute('data-extra'))>-1)c.checked=true});refresh()}
   window.MGPacks={open:function(id){open(id,true)}};
 })();
