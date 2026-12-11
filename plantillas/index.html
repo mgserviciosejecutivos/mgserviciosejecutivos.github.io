@@ -46,6 +46,8 @@ p{margin:0}
 .hero{background:var(--navy);color:#fff;padding:48px 0 56px;text-align:center}
 .hero .eyebrow{color:#B9C8D8}
 .hero h1{font-size:clamp(34px,6vw,56px);margin:12px 0 16px}
+.hero .count{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 20px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08);font-size:15px;color:#fff}
+.hero .count b{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1}
 .hero p{max-width:640px;margin:0 auto;color:#DCE5EE;font-size:17px}
 .note{max-width:760px;margin:-28px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;text-align:center;color:var(--muted);box-shadow:0 10px 30px rgba(19,38,58,.08);position:relative}
 .note p+p{margin-top:8px}
@@ -89,6 +91,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:22px}
     <p class="eyebrow">Currículums profesionales</p>
     <h1>Catálogo de plantillas</h1>
     <p>Elegí el diseño que más te guste y decinos el número. Tocá cualquier plantilla para verla en grande.</p>
+    <p class="count"><b id="cnt">38</b> plantillas disponibles</p>
   </div>
 </section>
 
@@ -119,6 +122,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:22px}
 (function(){
   var N=38,base='/plantillas/img/',grid=document.getElementById('grid'),lb=document.getElementById('lb'),
       im=lb.querySelector('img'),tt=lb.querySelector('.bar b'),wa=lb.querySelector('.bar a'),cur=1;
+  document.getElementById('cnt').textContent=N;
   for(var i=1;i<=N;i++){
     var b=document.createElement('button');b.type='button';b.className='card';b.dataset.n=i;
     b.innerHTML='<div class="ph"><img loading="lazy" decoding="async" src="'+base+'plantilla-'+i+'.webp" alt="Plantilla '+i+'"></div><div class="lab"><b>Plantilla '+i+'</b><span>Ver en grande</span></div>';
